@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="应急避难场所 · 新媒体工具箱 - 字数统计、敏感词检测、封面裁剪、九宫格切图、二维码生成、Markdown转微信等新媒体运营工具合集">
+<title>应急避难场所 · 新媒体工具箱</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ======== Header ======== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <img src="assets/logo.png" alt="应急避难场所" style="width:100%;height:100%;object-fit:contain;border-radius:4px">
+    </div>
+    <div class="header-title">
+      <h1>应急避难场所</h1>
+      <div class="subtitle">新媒体工具箱</div>
+    </div>
+    <div class="header-actions" id="headerActions">
+      <button class="btn-back hidden" id="btnBack" onclick="goHome()">← 返回</button>
+    </div>
+  </div>
+</header>
+
+<!-- Warning stripe bar -->
+<div class="stripe-bar"></div>
+
+<!-- ======== Main Container ======== -->
+<main class="container" id="app">
+
+  <!-- ===== HOME VIEW ===== -->
+  <div id="viewHome">
+    <div class="section-title">
+      <h2>工具库</h2>
+      <div class="divider"></div>
+      <p>运营必备 · 拿来即用</p>
+    </div>
+
+    <div class="tool-grid">
+      <div class="tool-card" onclick="openTool('word-counter')">
+        <span class="rivet-tr"></span><span class="rivet-bl"></span>
+        <span class="icon">✏️</span>
+        <div class="name">字数统计</div>
+        <div class="desc">字符 / 词 / 段落</div>
+      </div>
+      <div class="tool-card" onclick="openTool('sensitive-word')">
+        <span class="rivet-tr"></span><span class="rivet-bl"></span>
+        <span class="icon">🔍</span>
+        <div class="name">敏感词检测</div>
+        <div class="desc">排查违规内容</div>
+      </div>
+      <div class="tool-card" onclick="openTool('cover-crop')">
+        <span class="rivet-tr"></span><span class="rivet-bl"></span>
+        <span class="icon">📷</span>
+        <div class="name">封面裁剪</div>
+        <div class="desc">公众号封面尺寸</div>
+      </div>
+      <div class="tool-card" onclick="openTool('nine-grid')">
+        <span class="rivet-tr"></span><span class="rivet-bl"></span>
+        <span class="icon">🔲</span>
+        <div class="name">九宫格切图</div>
+        <div class="desc">朋友圈九宫格</div>
+      </div>
+      <div class="tool-card" onclick="openTool('qrcode')">
+        <span class="rivet-tr"></span><span class="rivet-bl"></span>
+        <span class="icon">📱</span>
+        <div class="name">二维码生成</div>
+        <div class="desc">链接/文本转码</div>
+      </div>
+      <div class="tool-card" onclick="openTool('md-wechat')">
+        <span class="rivet-tr"></span><span class="rivet-bl"></span>
+        <span class="icon">📝</span>
+        <div class="name">MD 转微信</div>
+        <div class="desc">Markdown 排版</div>
+      </div>
+      <div class="tool-card" onclick="openTool('read-calc')">
+        <span class="rivet-tr"></span><span class="rivet-bl"></span>
+        <span class="icon">📊</span>
+        <div class="name">阅读量换算</div>
+        <div class="desc">互动率 / 转化率</div>
+      </div>
+      <div class="tool-card" onclick="openTool('time-calc')">
+        <span class="rivet-tr"></span><span class="rivet-bl"></span>
+        <span class="icon">⏰</span>
+        <div class="name">发布时间计算</div>
+        <div class="desc">最佳推送时间</div>
+      </div>
+    </div>
+
+    <!-- ===== Promo Section ===== -->
+    <div class="promo-section">
+      <div class="promo-title">应急避难场所</div>
+      <div class="promo-desc">应急知识 · 生存技能 · 新媒体运营干货</div>
+      <div class="promo-qr" id="promoQr"><img src="assets/qrcode.jpg" alt="公众号二维码"></div>
+      <div class="promo-tip">微信扫码关注，获取更多实用内容</div>
+      <button class="promo-btn" onclick="promoCopy()">📋 复制公众号名称</button>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: 字数统计 ===== -->
+  <div class="tool-panel" id="tool-word-counter">
+    <div class="tool-panel-header">
+      <span class="tool-icon">✏️</span>
+      <div>
+        <h3>字数统计</h3>
+        <div class="tool-desc">实时统计字符、词语、段落信息</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="wcInput">输入文本</label>
+      <textarea id="wcInput" placeholder="在此粘贴或输入文本…" oninput="wordCount()"></textarea>
+    </div>
+    <div class="stats-grid" id="wcStats">
+      <div class="stat-item"><span class="value" id="wcTotal">0</span><span class="label">总字符</span></div>
+      <div class="stat-item"><span class="value" id="wcCn">0</span><span class="label">中文</span></div>
+      <div class="stat-item"><span class="value" id="wcEn">0</span><span class="label">英文</span></div>
+      <div class="stat-item"><span class="value" id="wcNum">0</span><span class="label">数字</span></div>
+      <div class="stat-item"><span class="value" id="wcPunct">0</span><span class="label">标点</span></div>
+      <div class="stat-item"><span class="value" id="wcPara">0</span><span class="label">段落</span></div>
+      <div class="stat-item"><span class="value" id="wcLine">0</span><span class="label">行数</span></div>
+      <div class="stat-item"><span class="value" id="wcSpace">0</span><span class="label">空格</span></div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: 敏感词检测 ===== -->
+  <div class="tool-panel" id="tool-sensitive-word">
+    <div class="tool-panel-header">
+      <span class="tool-icon">🔍</span>
+      <div>
+        <h3>敏感词检测</h3>
+        <div class="tool-desc">检测文本中的敏感词汇，规避违规风险</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="swInput">输入文本</label>
+      <textarea id="swInput" placeholder="粘贴需要检测的文本…" oninput="sensitiveCheck()"></textarea>
+    </div>
+    <div class="result-box" id="swResult">
+      <div class="result-title">检测结果</div>
+      <div class="result-content" id="swContent">等待检测…</div>
+    </div>
+    <div class="form-group mt-16">
+      <label>自定义敏感词</label>
+      <div class="sw-custom-input">
+        <input type="text" id="swCustomWord" placeholder="输入自定义敏感词" onkeydown="if(event.key==='Enter')addCustomWord()">
+        <button class="btn btn-outline btn-sm" onclick="addCustomWord()">添加</button>
+      </div>
+      <div id="swCustomList" style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: 封面裁剪 ===== -->
+  <div class="tool-panel" id="tool-cover-crop">
+    <div class="tool-panel-header">
+      <span class="tool-icon">📷</span>
+      <div>
+        <h3>封面裁剪</h3>
+        <div class="tool-desc">裁剪为公众号封面 / 缩略图标准尺寸</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>选择图片</label>
+      <div class="file-upload">
+        <button class="btn btn-outline">📂 上传图片</button>
+        <input type="file" accept="image/*" onchange="coverLoad(event)">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>裁剪尺寸</label>
+      <div class="flex gap-8" style="flex-wrap:wrap">
+        <button class="btn btn-sm btn-outline" onclick="coverSetRatio(900,383)" id="cr900">900×383 首图</button>
+        <button class="btn btn-sm btn-outline" onclick="coverSetRatio(200,200)" id="cr200">200×200 方形</button>
+        <button class="btn btn-sm btn-outline" onclick="coverSetRatio(1080,1080)" id="cr1080">1080×1080 正方形</button>
+      </div>
+    </div>
+    <div class="canvas-wrapper" id="coverCanvasWrap" style="display:none">
+      <canvas id="coverCanvas"></canvas>
+    </div>
+    <div class="toolbar" id="coverToolbar" style="display:none">
+      <button class="btn btn-primary" onclick="coverCrop()">✂️ 裁剪并下载</button>
+      <button class="btn btn-outline" onclick="coverReset()">↺ 重新选择</button>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: 九宫格切图 ===== -->
+  <div class="tool-panel" id="tool-nine-grid">
+    <div class="tool-panel-header">
+      <span class="tool-icon">🔲</span>
+      <div>
+        <h3>九宫格切图</h3>
+        <div class="tool-desc">将图片切割为 3×3，朋友圈炫酷九宫格</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>选择图片</label>
+      <div class="file-upload">
+        <button class="btn btn-outline">📂 上传图片</button>
+        <input type="file" accept="image/*" onchange="nineGridLoad(event)">
+      </div>
+    </div>
+    <div id="nineGridResult"></div>
+    <div class="toolbar" id="nineToolbar" style="display:none">
+      <button class="btn btn-primary" onclick="nineGridDownload()">📦 下载全部</button>
+      <button class="btn btn-outline" onclick="nineGridReset()">↺ 重新选择</button>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: 二维码生成 ===== -->
+  <div class="tool-panel" id="tool-qrcode">
+    <div class="tool-panel-header">
+      <span class="tool-icon">📱</span>
+      <div>
+        <h3>二维码生成</h3>
+        <div class="tool-desc">将链接或文本转为二维码图片</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="qrInput">输入链接或文本</label>
+      <input type="url" id="qrInput" placeholder="https://…" oninput="qrGenerate()">
+    </div>
+    <div class="form-group">
+      <label>二维码尺寸</label>
+      <div class="flex gap-8">
+        <button class="btn btn-sm btn-outline" onclick="qrSetSize(200)" id="qs200">小</button>
+        <button class="btn btn-sm btn-outline" onclick="qrSetSize(280)" id="qs280">中</button>
+        <button class="btn btn-sm btn-outline" onclick="qrSetSize(360)" id="qs360">大</button>
+      </div>
+    </div>
+    <div class="qr-display" id="qrDisplay">
+      <span style="color:#999;font-size:0.8125rem">输入内容后生成二维码</span>
+    </div>
+    <div class="toolbar" id="qrToolbar" style="display:none">
+      <button class="btn btn-primary" onclick="qrDownload()">⬇ 下载 PNG</button>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: MD 转微信 ===== -->
+  <div class="tool-panel" id="tool-md-wechat">
+    <div class="tool-panel-header">
+      <span class="tool-icon">📝</span>
+      <div>
+        <h3>Markdown 转微信</h3>
+        <div class="tool-desc">Markdown 排版转微信公众号格式</div>
+      </div>
+    </div>
+    <div class="md-split">
+      <div>
+        <div class="form-group">
+          <label for="mdInput">Markdown</label>
+          <textarea id="mdInput" placeholder="在此输入 Markdown…" oninput="mdRender()" style="min-height:300px"></textarea>
+        </div>
+      </div>
+      <div>
+        <label>预览</label>
+        <div class="md-preview" id="mdPreview"></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="mdCopyHtml()">📋 复制到微信</button>
+      <button class="btn btn-outline" onclick="mdClear()">🗑 清空</button>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: 阅读量换算 ===== -->
+  <div class="tool-panel" id="tool-read-calc">
+    <div class="tool-panel-header">
+      <span class="tool-icon">📊</span>
+      <div>
+        <h3>阅读量换算</h3>
+        <div class="tool-desc">计算阅读率、互动率等运营指标</div>
+      </div>
+    </div>
+    <div class="calc-row">
+      <div class="form-group">
+        <label for="rcFans">粉丝数</label>
+        <input type="number" id="rcFans" placeholder="粉丝总数" oninput="readCalc()">
+      </div>
+      <div class="form-group">
+        <label for="rcRead">阅读量</label>
+        <input type="number" id="rcRead" placeholder="阅读数" oninput="readCalc()">
+      </div>
+      <div class="form-group">
+        <label for="rcShare">分享数</label>
+        <input type="number" id="rcShare" placeholder="分享次数" oninput="readCalc()" value="0">
+      </div>
+      <div class="form-group">
+        <label for="rcLike">点赞数</label>
+        <input type="number" id="rcLike" placeholder="点赞/在看" oninput="readCalc()" value="0">
+      </div>
+    </div>
+    <div class="stats-grid" id="rcStats">
+      <div class="stat-item"><span class="value" id="rcRate">0%</span><span class="label">阅读率</span></div>
+      <div class="stat-item"><span class="value" id="rcShareRate">0%</span><span class="label">分享率</span></div>
+      <div class="stat-item"><span class="value" id="rcLikeRate">0%</span><span class="label">点赞率</span></div>
+      <div class="stat-item"><span class="value" id="rcInteractRate">0%</span><span class="label">互动率</span></div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: 发布时间计算 ===== -->
+  <div class="tool-panel" id="tool-time-calc">
+    <div class="tool-panel-header">
+      <span class="tool-icon">⏰</span>
+      <div>
+        <h3>发布时间计算</h3>
+        <div class="tool-desc">计算最佳推送时间与发布倒计时</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="tcDatetime">目标推送时间</label>
+      <input type="datetime-local" id="tcDatetime" oninput="timeCalc()">
+    </div>
+    <div id="tcResult">
+      <div class="stats-grid">
+        <div class="stat-item"><span class="value" id="tcCountdown">--</span><span class="label">倒计时</span></div>
+        <div class="stat-item"><span class="value" id="tcWeekday">--</span><span class="label">星期</span></div>
+        <div class="stat-item"><span class="value" id="tcRec">--</span><span class="label">推荐时段</span></div>
+      </div>
+    </div>
+    <div class="result-box mt-16">
+      <div class="result-title">运营小贴士</div>
+      <div class="result-content" id="tcTip">选择推送时间后，查看建议</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- ======== Scripts ======== -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
